@@ -1,8 +1,9 @@
 import requests
+import os
 
 api_url = "https://api-inference.huggingface.co/models/distilbert-base-uncased-finetuned-sst-2-english"
 headers = {
-    "Authorization": "Bearer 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"
+    "Authorization": f"Bearer {os.environ.get('HUGGINGFACE_TOKEN')}"
 }
 
 text = "I love this movie! It was fantastic."
